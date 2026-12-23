@@ -1320,80 +1320,122 @@
       display: block;
     }
 
-    .pub-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+    /* ==========================================
+       PUBLICATIONS — SECTION LABEL
+    ========================================== */
+    .pub-section { margin-bottom: 72px; }
+    .pub-section:last-child { margin-bottom: 0; }
+
+    .pub-section__label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 14px;
+      margin-bottom: 0;
+    }
+
+    /* ==========================================
+       PUBLICATIONS — TIMELINE (Published)
+    ========================================== */
+    .pub-tl { display: flex; flex-direction: column; }
+
+    .pub-tl__group {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 0 40px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .pub-tl__group:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .pub-tl__year {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      letter-spacing: 0.02em;
+      text-align: right;
+      padding-top: 3px;
+    }
+
+    .pub-tl__entries {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      counter-reset: pub-counter;
+      gap: 28px;
     }
 
-    .pub-entry {
-      display: grid;
-      grid-template-columns: 28px 1fr;
-      gap: 0 16px;
-      padding: 20px 24px 20px 0;
-      border-bottom: 1px solid var(--color-border);
-      counter-increment: pub-counter;
-    }
-
-    .pub-entry:last-child { border-bottom: none; }
-
-    .pub-entry__num {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--color-muted);
-      padding-top: 3px;
-      text-align: right;
-    }
-
-    .pub-entry__num::before { content: counter(pub-counter); }
-
-    .pub-entry__title {
+    .pub-tl__title {
       font-weight: 600;
+      font-size: 0.97rem;
       color: var(--color-navy);
-      font-size: 1rem;
       line-height: 1.55;
       margin-bottom: 5px;
     }
-
-    .pub-entry__authors {
-      color: var(--color-charcoal);
-      font-size: 0.9rem;
-      margin-bottom: 4px;
-    }
-
-    .pub-entry__meta {
-      font-size: 0.85rem;
-      color: var(--color-muted);
-    }
-
-    .pub-entry__title a {
+    .pub-tl__title a {
       color: inherit;
       text-decoration: none;
-      border-bottom: 1px solid var(--color-border);
-      transition: color var(--transition), border-color var(--transition);
+      transition: color var(--transition);
     }
-    .pub-entry__title a:hover {
-      color: var(--color-accent-text-dk);
-      border-color: var(--color-accent-text-dk);
+    .pub-tl__title a:hover { color: var(--color-accent); }
+
+    .pub-tl__authors {
+      font-size: 0.84rem;
+      color: var(--color-charcoal);
+      margin-bottom: 3px;
     }
 
-    .pub-entry__tag {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 2px 8px;
-      border-radius: 2px;
-      background: var(--color-bg);
+    .pub-tl__venue {
+      font-size: 0.82rem;
       color: var(--color-muted);
-      border: 1px solid var(--color-border);
-      margin-left: 8px;
-      vertical-align: middle;
+      line-height: 1.5;
+    }
+
+    /* ==========================================
+       PUBLICATIONS — UNDER REVIEW LIST
+    ========================================== */
+    .pub-ur-list { display: flex; flex-direction: column; }
+
+    .pub-ur-item {
+      padding: 30px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .pub-ur-item:first-child { padding-top: 28px; }
+    .pub-ur-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .pub-ur-item__title {
+      font-weight: 600;
+      font-size: 0.97rem;
+      color: var(--color-navy);
+      line-height: 1.55;
+      margin-bottom: 5px;
+    }
+    .pub-ur-item__title a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .pub-ur-item__title a:hover { color: var(--color-accent); }
+
+    .pub-ur-item__authors {
+      font-size: 0.84rem;
+      color: var(--color-charcoal);
+      margin-bottom: 3px;
+    }
+
+    .pub-ur-item__venue {
+      font-size: 0.82rem;
+      color: var(--color-muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      .pub-tl__group {
+        grid-template-columns: 1fr;
+        gap: 6px 0;
+      }
+      .pub-tl__year { text-align: left; }
     }
 
     /* ==========================================
@@ -2112,7 +2154,7 @@
             <p class="project-card__desc">
               Examines the links between climate phenomena, air quality, natural disasters,
               and rising temperatures, and child development outcomes in vulnerable regions
-              across the Global South, informing climate-adaptive social programs.
+              across the global majority, informing climate-adaptive social programs.
             </p>
             <div class="project-card__meta">
               <p class="project-card__pi-label">Collaboration</p>
@@ -2581,62 +2623,136 @@
           <h2 class="section-title">Publications</h2>
         </div>
 
-        <ol class="pub-list fade-in">
-          <li class="pub-entry">
-            <span class="pub-entry__num"></span>
-            <div>
-              <p class="pub-entry__title">Daughters, sons, and the future of learning in the Rohingya camps: What do fathers really think and aspire for?<span class="pub-entry__tag">Under Review</span></p>
-              <p class="pub-entry__authors">Zahra, F. T., Sunny, S., Bolisetty, S., &amp; Karim, A.</p>
-              <p class="pub-entry__meta"><em>Sex Roles</em></p>
+        <!-- ── Published ─────────────────────────── -->
+        <div class="pub-section fade-in">
+          <div class="pub-section__label">Published</div>
+
+          <div class="pub-tl">
+
+            <div class="pub-tl__group">
+              <div class="pub-tl__year">2026</div>
+              <div class="pub-tl__entries">
+                <div class="pub-tl__item">
+                  <p class="pub-tl__title"><a href="https://doi.org/10.1016/j.ecresq.2026.01.005" target="_blank" rel="noopener">Fathers' engagement with and perceptions of child play: Evidence from the Rohingya camps of Cox's Bazar, Bangladesh</a></p>
+                  <p class="pub-tl__authors">Zahra, F. T., Sunny, S., Bolisetty, S., Yoshikawa, H., Iqbal, Y., &amp; Kim, S.</p>
+                  <p class="pub-tl__venue"><em>Early Childhood Research Quarterly</em>, 75, 180–189</p>
+                </div>
+                <div class="pub-tl__item">
+                  <p class="pub-tl__title"><a href="https://doi.org/10.1123/smej.2024-0033" target="_blank" rel="noopener">Artificial intelligence in the sport marketing classroom</a></p>
+                  <p class="pub-tl__authors">Schulz, A., Perfilova, I., Arsova, I., Graham, J., Zahra, F., &amp; Mayer, C.</p>
+                  <p class="pub-tl__venue"><em>Sport Management Education Journal</em>, advance online publication</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pub-tl__group">
+              <div class="pub-tl__year">2025</div>
+              <div class="pub-tl__entries">
+                <div class="pub-tl__item">
+                  <p class="pub-tl__title"><a href="https://doi.org/10.46328/ijtes.648" target="_blank" rel="noopener">Reflections on the merit and perils of AI in higher education: Five early adopters' perspectives</a></p>
+                  <p class="pub-tl__authors">Zhao, X., Liu, C., Traga-Philippakos, Z., Zahra, F., &amp; Aydeniz, M.</p>
+                  <p class="pub-tl__venue"><em>International Journal of Technology in Education and Science</em>, 9(4), 522–544</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pub-tl__group">
+              <div class="pub-tl__year">2022</div>
+              <div class="pub-tl__entries">
+                <div class="pub-tl__item">
+                  <p class="pub-tl__title"><a href="https://doi.org/10.1257/aer.20211616" target="_blank" rel="noopener">The psychosocial value of employment: Evidence from a refugee camp</a></p>
+                  <p class="pub-tl__authors">Hussam, R., Kelley, E. M., Lane, G., &amp; Zahra, F.</p>
+                  <p class="pub-tl__venue"><em>American Economic Review</em>, 112(11), 3694–3724</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pub-tl__group">
+              <div class="pub-tl__year">2015</div>
+              <div class="pub-tl__entries">
+                <div class="pub-tl__item">
+                  <p class="pub-tl__title"><a href="https://repository.upenn.edu/literacyorg_articles/6" target="_blank" rel="noopener">MOOCs for development: Trends, challenges, and opportunities</a></p>
+                  <p class="pub-tl__authors">Castillo, N. M., Lee, J., Zahra, F. T., &amp; Wagner, D. A.</p>
+                  <p class="pub-tl__venue"><em>Information Technologies &amp; International Development</em>, 11(2), 35–42</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pub-tl__group">
+              <div class="pub-tl__year">2014</div>
+              <div class="pub-tl__entries">
+                <div class="pub-tl__item">
+                  <p class="pub-tl__title"><a href="https://doi.org/10.1007/s11125-014-9298-x" target="_blank" rel="noopener">Mobiles for literacy in developing countries: An effectiveness framework</a></p>
+                  <p class="pub-tl__authors">Wagner, D. A., Castillo, N. M., Murphy, K. M., Crofton, M., &amp; Zahra, F. T.</p>
+                  <p class="pub-tl__venue"><em>Prospects</em>, 44(1), 119–132</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pub-tl__group">
+              <div class="pub-tl__year">2012</div>
+              <div class="pub-tl__entries">
+                <div class="pub-tl__item">
+                  <p class="pub-tl__title"><a href="https://doi.org/10.64501/way0zw04" target="_blank" rel="noopener">A perspective on critical thinking, debate, higher education in Bangladesh</a></p>
+                  <p class="pub-tl__authors">Zahra, F. T.</p>
+                  <p class="pub-tl__venue"><em>BRAC University Journal</em>, 9(1&amp;2)</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── Under Review ──────────────────────── -->
+        <div class="pub-section fade-in">
+          <div class="pub-section__label">Under Review</div>
+
+          <div class="pub-ur-list">
+
+            <div class="pub-ur-item">
+              <p class="pub-ur-item__title">Daughters, sons, and the future of learning in the Rohingya camps: What do fathers really think and aspire for?</p>
+              <p class="pub-ur-item__authors">Zahra, F. T., Sunny, S., Bolisetty, S., &amp; Karim, A.</p>
+              <p class="pub-ur-item__venue"><em>Sex Roles</em></p>
               <button class="pub-abstract-btn" data-pub="rohingya">Abstract</button>
             </div>
-          </li>
-          <li class="pub-entry">
-            <span class="pub-entry__num"></span>
-            <div>
-              <p class="pub-entry__title">The Evaluation Vacuum: A Qualitative Needs Evaluation of AI Workforce Capability Development in Bangladesh<span class="pub-entry__tag">Under Review</span></p>
-              <p class="pub-entry__authors">Zahra, F. T., &amp; Chowdhury, S.</p>
-              <p class="pub-entry__meta"><em>Evaluation</em></p>
+
+            <div class="pub-ur-item">
+              <p class="pub-ur-item__title">The Evaluation Vacuum: A Qualitative Needs Evaluation of AI Workforce Capability Development in Bangladesh</p>
+              <p class="pub-ur-item__authors">Zahra, F. T., &amp; Chowdhury, S.</p>
+              <p class="pub-ur-item__venue"><em>Evaluation</em></p>
               <button class="pub-abstract-btn" data-pub="eval-vacuum">Abstract</button>
             </div>
-          </li>
-          <li class="pub-entry">
-            <span class="pub-entry__num"></span>
-            <div>
-              <p class="pub-entry__title"><a href="https://arxiv.org/abs/2609.38029" target="_blank" rel="noopener">Critical Thinking with Generative AI: A Constraint-First Design Pilot of a Thinking-Partner Intervention</a><span class="pub-entry__tag">Under Review</span></p>
-              <p class="pub-entry__authors">Zahra, F. T., He, J., Bowers, D. M., &amp; Wang, W.</p>
-              <p class="pub-entry__meta">2026 · Preprint: arXiv:2609.38029</p>
+
+            <div class="pub-ur-item">
+              <p class="pub-ur-item__title"><a href="https://arxiv.org/abs/2609.38029" target="_blank" rel="noopener">Critical Thinking with Generative AI: A Constraint-First Design Pilot of a Thinking-Partner Intervention</a></p>
+              <p class="pub-ur-item__authors">Zahra, F. T., He, J., Bowers, D. M., &amp; Wang, W.</p>
+              <p class="pub-ur-item__venue">Preprint: arXiv:2609.38029</p>
               <button class="pub-abstract-btn" data-pub="critical-thinking">Abstract</button>
             </div>
-          </li>
-          <li class="pub-entry">
-            <span class="pub-entry__num"></span>
-            <div>
-              <p class="pub-entry__title"><a href="https://arxiv.org/abs/2609.37880" target="_blank" rel="noopener">Fluency Without Evidence: Constraint-First Design and the Limits of Self-Report in AI-Assisted Learning</a><span class="pub-entry__tag">Under Review</span></p>
-              <p class="pub-entry__authors">Zahra, F. T., Wang, W., Harper, F., &amp; He, J.</p>
-              <p class="pub-entry__meta">2026 · Preprint: arXiv:2609.37880</p>
+
+            <div class="pub-ur-item">
+              <p class="pub-ur-item__title"><a href="https://arxiv.org/abs/2609.37880" target="_blank" rel="noopener">Fluency Without Evidence: Constraint-First Design and the Limits of Self-Report in AI-Assisted Learning</a></p>
+              <p class="pub-ur-item__authors">Zahra, F. T., Wang, W., Harper, F., &amp; He, J.</p>
+              <p class="pub-ur-item__venue">Preprint: arXiv:2609.37880</p>
               <button class="pub-abstract-btn" data-pub="fluency">Abstract</button>
             </div>
-          </li>
-          <li class="pub-entry">
-            <span class="pub-entry__num"></span>
-            <div>
-              <p class="pub-entry__title"><a href="https://arxiv.org/abs/2610.00338" target="_blank" rel="noopener">Three Pathways of Student-AI Interaction: Constraint-First Design for Higher-Order Thinking</a><span class="pub-entry__tag">Under Review</span></p>
-              <p class="pub-entry__authors">Zahra, F. T.</p>
-              <p class="pub-entry__meta">2026 · Preprint: arXiv:2610.00338</p>
+
+            <div class="pub-ur-item">
+              <p class="pub-ur-item__title"><a href="https://arxiv.org/abs/2610.00338" target="_blank" rel="noopener">Three Pathways of Student-AI Interaction: Constraint-First Design for Higher-Order Thinking</a></p>
+              <p class="pub-ur-item__authors">Zahra, F. T.</p>
+              <p class="pub-ur-item__venue">Preprint: arXiv:2610.00338</p>
               <button class="pub-abstract-btn" data-pub="three-pathways">Abstract</button>
             </div>
-          </li>
-          <li class="pub-entry">
-            <span class="pub-entry__num"></span>
-            <div>
-              <p class="pub-entry__title"><a href="https://arxiv.org/abs/2609.24934" target="_blank" rel="noopener">Whose Facts Count? A Culturally Responsive Audit of LLM Evaluation Benchmarks</a><span class="pub-entry__tag">Under Review</span></p>
-              <p class="pub-entry__authors">Zahra, F. T., Islam Sk., Md. S., &amp; Chung, R.</p>
-              <p class="pub-entry__meta">2026 · Preprint: arXiv:2609.24934</p>
+
+            <div class="pub-ur-item">
+              <p class="pub-ur-item__title"><a href="https://arxiv.org/abs/2609.24934" target="_blank" rel="noopener">Whose Facts Count? A Culturally Responsive Audit of LLM Evaluation Benchmarks</a></p>
+              <p class="pub-ur-item__authors">Zahra, F. T., Islam Sk., Md. S., &amp; Chung, R.</p>
+              <p class="pub-ur-item__venue">Preprint: arXiv:2609.24934</p>
               <button class="pub-abstract-btn" data-pub="whose-facts">Abstract</button>
             </div>
-          </li>
-        </ol>
+
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2892,7 +3008,7 @@
       },
       'whose-facts': {
         title: 'Whose Facts Count? A Culturally Responsive Audit of LLM Evaluation Benchmarks',
-        abstract: 'LLM benchmarks function as evaluation instruments, informing decisions that affect education, labor, and public services worldwide. The research applies culturally responsive evaluation frameworks to audit OpenAI\'s SimpleQA and LMSYS Chatbot Arena, revealing significant structural biases. Key findings include that SimpleQA questions require English-language archival verification, and a single rater\'s focus on Colombian history inflates apparent Global South representation by 2.70%. Additionally, English-language prompts dominate the Arena at 76.3%, far exceeding the estimated 25.9% global share of English-speaking internet users. A counter-benchmark demonstrated substantially lower cultural responsiveness deficits, suggesting current instruments contain fundamental validity issues that disadvantage communities outside their design assumptions.',
+        abstract: 'LLM benchmarks function as evaluation instruments, informing decisions that affect education, labor, and public services worldwide. The research applies culturally responsive evaluation frameworks to audit OpenAI\'s SimpleQA and LMSYS Chatbot Arena, revealing significant structural biases. Key findings include that SimpleQA questions require English-language archival verification, and a single rater\'s focus on Colombian history inflates apparent global majority representation by 2.70%. Additionally, English-language prompts dominate the Arena at 76.3%, far exceeding the estimated 25.9% global share of English-speaking internet users. A counter-benchmark demonstrated substantially lower cultural responsiveness deficits, suggesting current instruments contain fundamental validity issues that disadvantage communities outside their design assumptions.',
         keywords: ''
       }
     };
